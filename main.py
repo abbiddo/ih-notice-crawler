@@ -1,4 +1,5 @@
 from crawler import crawl_pages
+from cleaner import clean_posts
 
 # 수집 페이지 수
 N_PAGES = 10
@@ -6,6 +7,9 @@ N_PAGES = 10
 def main():
     # N페이지 데이터 수집
     posts, failed_count, failed_pages_count = crawl_pages(N_PAGES)
+
+    # 수집 데이터 정제
+    cleaned_posts = clean_posts(posts)
 
     # 최종 수집 결과 출력
     print("=" * 60)

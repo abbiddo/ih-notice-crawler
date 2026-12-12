@@ -149,6 +149,7 @@ def parse_detail(html):
 
     # 본문 텍스트 추출
     text = content.get_text()
+    text = re.sub(r" {2,}", " ", text)
 
     # 빈 줄 및 각 줄의 앞뒤 공백 제거
     text = "\n".join(

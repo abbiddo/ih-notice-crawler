@@ -12,6 +12,10 @@ __pycache__/
 # VS Code 설정 파일
 .vscode/
 
-# HTML 임시 파일
+# 개발용 HTML 임시 파일
 sample.html
 sample_detail.html
+
+# 개발용 데이터 확인 파일
+preview.py
+data/preview*.csv

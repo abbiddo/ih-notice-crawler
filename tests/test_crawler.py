@@ -283,6 +283,27 @@ def test_attachment_count():
     print("첨부파일 개수 추출 테스트 통과")
 
 
+# 본문 공백 및 줄바꿈 처리 테스트
+def test_detail_text():
+    html = """
+    <div class="board_view">
+        <div class="con">
+            <div class="detail">
+                <p><span>2026</span><span>년   모집 </span><span> 공고</span></p>
+                <p>○ 계약 일정<br>※ 참고&nbsp;&nbsp;사항</p>
+            </div>
+        </div>
+    </div>
+    """
+
+    content, attachment_count = parse_detail(html)
+
+    assert content == "2026년 모집 공고\n○ 계약 일정\n※ 참고\xa0\xa0사항"
+    assert attachment_count == 0
+
+    print("본문 공백 및 줄바꿈 처리 테스트 통과")
+
+
 if __name__ == "__main__":
     print("\n========== 상세 페이지 파싱 테스트 ==========")
     test_parse_detail()
@@ -316,6 +337,9 @@ if __name__ == "__main__":
 
     print("\n========== 첨부파일 개수 추출 테스트 ==========")
     test_attachment_count()
+
+    print("\n========== 본문 공백 및 줄바꿈 처리 테스트 ==========")
+    test_detail_text()
 
     print("\n" + "=" * 60)
     print("전체 테스트 통과")
