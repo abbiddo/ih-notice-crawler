@@ -1,3 +1,4 @@
+import re
 import time
 from urllib.parse import urljoin, urlparse, parse_qs
 
@@ -133,8 +134,26 @@ def parse_detail(html):
     if content is None:
         raise ValueError("게시글 본문 영역을 찾을 수 없습니다.")
 
-    # HTML 태그를 제외한 본문 텍스트 추출
-    text = content.get_text(separator="\n", strip=True)
+    # HTML 소스 내 공백 및 줄바꿈 정리
+    for node in list(content.strings):
+        node.replace_with(re.sub(r"[ \t\r\n\f]+", " ", str(node)))
+
+    # 줄바꿈 태그 처리
+    for br in content.find_all("br"):
+        br.replace_with("\n")
+
+    # 문단 및 항목 구분
+    for tag in content.find_all(["p", "div", "li"]):
+        tag.insert_before("\n")
+        tag.append("\n")
+
+    # 본문 텍스트 추출
+    text = content.get_text()
+
+    # 빈 줄 및 각 줄의 앞뒤 공백 제거
+    text = "\n".join(
+        line.strip() for line in text.splitlines() if line.strip()
+    )
 
     # 본문 텍스트가 비어 있는 경우 누락값 처리
     if not text:
@@ -151,7 +170,6 @@ def fetch_details(posts):
     failed_count = 0
     stopped = False
     
-
     for post in posts:
         try:
             # 상세 페이지 HTML 수집
