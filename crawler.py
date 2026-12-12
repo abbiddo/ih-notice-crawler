@@ -1,3 +1,4 @@
+import time
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, urlparse, parse_qs
@@ -18,7 +19,6 @@ def fetch_html(url):
 
     return response.content
 
-
 # 목록 페이지에서 게시글 정보 추출
 def parse_list(html):
     # HTML 파싱
@@ -38,9 +38,14 @@ def parse_list(html):
         # 게시글 제목 및 상세 링크 추출
         link = row.select_one("p.title > a[href]")
 
-        # (예외) 제목 또는 링크가 누락된 게시글 제외
-        if link is None or not link.get_text(strip=True) or not link["href"].strip():
-            print("제목 또는 상세 링크 누락")
+        # (예외) 상세 링크가 누락된 게시글 제외
+        if link is None or not link["href"].strip():
+            print("상세 링크 누락")
+            continue
+
+        # (예외) 제목이 누락된 게시글 제외
+        if not link.get_text(strip=True):
+            print("게시글 제목 누락")
             continue
 
         # 상대 URL을 절대 URL로 변환
@@ -72,3 +77,60 @@ def parse_list(html):
         posts.append(post)
 
     return posts
+
+def parse_detail(html):
+    # HTML 파싱
+    soup = BeautifulSoup(html, "html.parser")
+
+    # 게시글 본문 영역 선택
+    content = soup.select_one("div.board_view > div.con > div.detail")
+
+    # (예외) 본문 영역이 존재하지 않는 경우
+    if content is None:
+        raise ValueError("게시글 본문 영역을 찾을 수 없습니다.")
+
+    # HTML 태그를 제외한 본문 텍스트 추출
+    text = content.get_text(separator="\n", strip=True)
+
+    # (예외) 본문 텍스트가 비어 있는 경우
+    if not text:
+        raise ValueError("게시글 본문이 비어 있습니다.")
+
+    return text
+
+def fetch_details(posts):
+    # 상세 본문까지 수집된 게시글을 저장할 리스트
+    completed_posts = []
+    failed_count = 0
+
+    for index, post in enumerate(posts, start=1):
+        # 서버 부하 방지를 위한 요청 간격 설정
+        time.sleep(2)
+
+        try:
+            # 상세 페이지 HTML 수집
+            detail_html = fetch_html(post["url"])
+
+            # 상세 페이지 본문 추출
+            post["content"] = parse_detail(detail_html)
+
+            # 수집이 완료된 게시글 저장
+            completed_posts.append(post)
+
+        except requests.HTTPError as error:
+            failed_count += 1
+            print(f"HTTP 오류: {post['post_id']} - {error}")
+
+            # 접근 제한 또는 과도한 요청 발생 시 수집 중단
+            if error.response is not None:
+                if error.response.status_code in (401, 403, 429):
+                    print("서버 접근 제한으로 수집을 중단합니다.")
+                    break
+
+        except (requests.RequestException, ValueError) as error:
+            failed_count += 1
+            print(f"수집 실패: {post['post_id']} - {error}")
+            continue
+
+    return completed_posts, failed_count
+
