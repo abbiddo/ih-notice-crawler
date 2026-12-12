@@ -1,22 +1,21 @@
-from crawler import LIST_URL, fetch_html, parse_list, fetch_details
+from crawler import crawl_pages
+
+# 수집 페이지 수
+N_PAGES = 10
 
 def main():
-    # 목록 페이지 HTML 수집
-    html = fetch_html(LIST_URL)
+    # N페이지 데이터 수집
+    posts, failed_count, failed_pages_count = crawl_pages(N_PAGES)
 
-    # 목록 페이지 데이터 수집
-    posts = parse_list(html)
+    # 최종 수집 결과 출력
+    print("=" * 60)
+    print(f"게시글 수집 성공: {len(posts)}건") 
+    print(f"게시글 수집 실패: {failed_count}건")
+    print(f"목록 페이지 수집 실패: {failed_pages_count}개")
 
-    # 상세 페이지 데이터 수집
-    completed_posts, failed_count = fetch_details(posts)
+    unique_count = len(set(post["post_id"] for post in posts))
+    print(f"중복 게시글: {len(posts) - unique_count}건")
 
-    # 수집 건수 출력
-    print(f"전체 수집 건수: {len(posts)}건")
-
-    print(completed_posts)
-    print(failed_count)
-
-
-# main 함수 호출
+# 직접 실행 시 main 함수 호출
 if __name__ == "__main__":
     main()

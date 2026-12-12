@@ -1,23 +1,44 @@
 import time
+from urllib.parse import urljoin, urlparse, parse_qs
+
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin, urlparse, parse_qs
 
 # 수집 대상 게시판 URL
 LIST_URL = "https://www.ih.co.kr/main/sale_lease/notice.jsp"
+# 페이지 번호에 따른 목록 URL
+PAGE_URL = (
+    "https://www.ih.co.kr/main/bbs/bbsMsgList.do"
+    "?cate1=general&bcd=notice&pgdiv=general&pgno={page}"
+)
 
+# 서버 부하 방지를 위한 요청 간격(초)
+REQUEST_DELAY = 1
+# 전체 수집을 중단할 HTTP 상태 코드
+STOP_STATUS_CODES = (401, 403, 429)
+
+
+# 웹 페이지 HTML 수집
 def fetch_html(url):
-    # 웹 페이지 요청
+    # 서버 부하 방지를 위한 요청 간격 설정
+    time.sleep(REQUEST_DELAY)
+
+    # 웹 페이지 요청    
+    print(f"요청 URL: {url}")
     response = requests.get(url, timeout=10)
 
     # 서버 응답 상태, 최종 URL 확인
-    print("HTTP 상태 코드: ", response.status_code)
-    print("응답 URL: ", response.url)
+    print(f"HTTP 상태 코드: {response.status_code}")
+
+    # 최종 응답 URL이 변경된 경우 출력
+    if response.url != url:
+        print(f"응답 URL: {response.url}")
 
     # HTTP 오류 발생 여부 확인
     response.raise_for_status()
 
     return response.content
+
 
 # 목록 페이지에서 게시글 정보 추출
 def parse_list(html):
@@ -48,15 +69,33 @@ def parse_list(html):
             print("게시글 제목 누락")
             continue
 
-        # 상대 URL을 절대 URL로 변환
-        detail_url = urljoin(LIST_URL, link["href"])
+        # 상세 URL 변환 및 구성 요소 분리
+        try:
+            # 상대 URL을 절대 URL로 변환
+            detail_url = urljoin(LIST_URL, link["href"].strip())
+
+            # 상세 URL 구성 요소 분리
+            parsed_url = urlparse(detail_url)
+
+        except ValueError as error:
+            print(f"상세 URL 파싱 실패: {error}")
+            continue
+
+        # (예외) 수집 대상이 아닌 상세 URL 제외
+        if (
+            parsed_url.scheme != "https"
+            or parsed_url.netloc != "www.ih.co.kr"
+            or parsed_url.path != "/main/bbs/bbsMsgDetail.do"
+        ):
+            print(f"잘못된 상세 URL: {detail_url}")
+            continue
 
         # 상세 URL에서 게시글 고유 ID 추출
-        post_id = parse_qs(urlparse(detail_url).query).get("msg_seq", [None])[0]
+        post_id = parse_qs(parsed_url.query).get("msg_seq", [None])[0]
 
         # (예외) 고유 ID가 누락된 게시글 제외
         if not post_id:
-            print("게시글 ID 누락:", detail_url)
+            print(f"게시글 ID 누락: {detail_url}")
             continue
 
         # 작성일, 작성자, 구분값 추출
@@ -76,8 +115,13 @@ def parse_list(html):
 
         posts.append(post)
 
-    return posts
+    # 목록 파싱 실패 건수
+    failed_count = len(rows) - len(posts)
 
+    return posts, failed_count
+
+
+# 상세 페이지에서 게시글 본문 추출
 def parse_detail(html):
     # HTML 파싱
     soup = BeautifulSoup(html, "html.parser")
@@ -92,21 +136,23 @@ def parse_detail(html):
     # HTML 태그를 제외한 본문 텍스트 추출
     text = content.get_text(separator="\n", strip=True)
 
-    # (예외) 본문 텍스트가 비어 있는 경우
+    # 본문 텍스트가 비어 있는 경우 누락값 처리
     if not text:
-        raise ValueError("게시글 본문이 비어 있습니다.")
+        print("게시글 본문 텍스트 누락")
+        return None
 
     return text
 
+
+# 게시글별 상세 페이지 반복 수집
 def fetch_details(posts):
-    # 상세 본문까지 수집된 게시글을 저장할 리스트
+    # 상세 페이지 수집 및 파싱을 완료한 게시글 리스트
     completed_posts = []
     failed_count = 0
+    stopped = False
+    
 
-    for index, post in enumerate(posts, start=1):
-        # 서버 부하 방지를 위한 요청 간격 설정
-        time.sleep(2)
-
+    for post in posts:
         try:
             # 상세 페이지 HTML 수집
             detail_html = fetch_html(post["url"])
@@ -123,8 +169,9 @@ def fetch_details(posts):
 
             # 접근 제한 또는 과도한 요청 발생 시 수집 중단
             if error.response is not None:
-                if error.response.status_code in (401, 403, 429):
+                if error.response.status_code in STOP_STATUS_CODES:
                     print("서버 접근 제한으로 수집을 중단합니다.")
+                    stopped = True
                     break
 
         except (requests.RequestException, ValueError) as error:
@@ -132,5 +179,123 @@ def fetch_details(posts):
             print(f"수집 실패: {post['post_id']} - {error}")
             continue
 
-    return completed_posts, failed_count
+    return completed_posts, failed_count, stopped
 
+
+# 목록 페이지에서 최대 페이지 수 추출
+def parse_max_pages(html):
+    soup = BeautifulSoup(html, "html.parser")
+
+    # 마지막 페이지 이동 링크 선택
+    last_link = soup.select_one("p.paging.dp_pc a.btn_last[href]")
+
+    # 마지막 페이지 링크가 없는 경우
+    if last_link is None:
+        return None
+
+    try:
+        # 마지막 페이지 번호 추출
+        parsed_url = urlparse(last_link["href"])
+        max_pages = int(parse_qs(parsed_url.query).get("pgno", ["0"])[0])
+
+        return max_pages if max_pages >= 1 else None
+
+    except ValueError:
+        return None
+
+
+# 한 페이지의 목록 및 상세 본문 수집
+def crawl_page(page):
+    # 페이지 번호에 따른 URL 생성
+    url = PAGE_URL.format(page=page)
+
+    # 목록 페이지 HTML 수집
+    html = fetch_html(url)
+
+    # 목록 페이지 데이터 수집
+    posts, list_failed_count = parse_list(html)
+
+    # 상세 페이지 데이터 수집
+    completed_posts, detail_failed_count, stopped = fetch_details(posts)
+
+    # 전체 게시글 수집 실패 건수
+    failed_count = list_failed_count + detail_failed_count
+
+    # 전체 게시글 건수 및 미시도 건수
+    total_count = len(posts) + list_failed_count
+    unattempted_count = len(posts) - len(completed_posts) - detail_failed_count
+
+    # 페이지별 수집 결과 출력
+    print("-" * 60)
+    print(f"[{page}페이지 수집 결과]")
+    print(f"전체 게시글: {total_count}건")
+    print(f"게시글 수집 성공: {len(completed_posts)}건")
+    print(f"게시글 수집 실패: {failed_count}건")
+    print(f"  - 목록 파싱 실패: {list_failed_count}건")
+    print(f"  - 상세 수집 실패: {detail_failed_count}건")
+    print(f"게시글 수집 미시도: {unattempted_count}건")
+    print("-" * 60)
+
+    return completed_posts, failed_count, stopped
+
+
+# N페이지의 게시글 반복 수집
+def crawl_pages(n_pages):
+    # 수집 페이지 수 유효성 검사
+    if not isinstance(n_pages, int) or n_pages < 1:
+        raise ValueError("수집 페이지 수는 1 이상의 정수여야 합니다.")
+
+    all_posts = []
+    total_failed_count = 0
+    failed_page_count = 0
+
+    # 최대 페이지 수 확인
+    try:
+        html = fetch_html(PAGE_URL.format(page=1))
+        max_pages = parse_max_pages(html)
+
+        if max_pages is not None:
+            n_pages = min(n_pages, max_pages)
+            print(f"최대 페이지 수: {max_pages}")
+            print(f"수집 예정 페이지 수: {n_pages}")
+        else:
+            print("최대 페이지 수 확인 불가: 설정된 범위로 수집합니다.")
+
+    except requests.RequestException as error:
+        if error.response is not None:
+            if error.response.status_code in STOP_STATUS_CODES:
+                print("서버 접근 제한으로 수집을 중단합니다.")
+                return [], 0, 1
+
+        print(f"최대 페이지 수 확인 실패: {error}")
+
+    for page in range(1, n_pages + 1):
+        print(f"\n[{page}/{n_pages}] 페이지 수집 중")
+
+        try:
+            # 한 페이지 전체 수집
+            posts, failed_count, stopped = crawl_page(page)
+
+            # 전체 수집 데이터 통합
+            all_posts.extend(posts)
+            total_failed_count += failed_count
+
+            # 서버 접근 제한 발생 시 전체 수집 중단
+            if stopped:
+                break
+
+        except requests.HTTPError as error:
+            failed_page_count += 1
+            print(f"페이지 {page} HTTP 오류: {error}")
+
+            if error.response is not None:
+                if error.response.status_code in STOP_STATUS_CODES:
+                    print("서버 접근 제한으로 전체 수집을 중단합니다.")
+                    break
+
+        except (requests.RequestException, ValueError) as error:
+            failed_page_count += 1
+            print(f"페이지 {page} 수집 실패: {error}")
+            continue
+
+    return all_posts, total_failed_count, failed_page_count
