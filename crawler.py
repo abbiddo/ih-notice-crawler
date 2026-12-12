@@ -155,12 +155,17 @@ def parse_detail(html):
         line.strip() for line in text.splitlines() if line.strip()
     )
 
+    # 첨부파일 개수 추출
+    attachment_count = len(
+        soup.select("div.board_view > div.add_file ul > li")
+    )
+
     # 본문 텍스트가 비어 있는 경우 누락값 처리
     if not text:
         print("게시글 본문 텍스트 누락")
-        return None
+        return None, attachment_count
 
-    return text
+    return text, attachment_count
 
 
 # 게시글별 상세 페이지 반복 수집
@@ -176,7 +181,7 @@ def fetch_details(posts):
             detail_html = fetch_html(post["url"])
 
             # 상세 페이지 본문 추출
-            post["content"] = parse_detail(detail_html)
+            post["content"], post["attachment_count"] = parse_detail(detail_html)
 
             # 수집이 완료된 게시글 저장
             completed_posts.append(post)

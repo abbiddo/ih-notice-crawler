@@ -117,7 +117,8 @@ def test_fetch_details():
     assert failed_count == 3
     assert completed_posts[0]["post_id"] == "4"
     assert completed_posts[0]["content"] == "정상 본문"
-    assert stopped is False
+    assert completed_posts[0]["attachment_count"] == 0
+    assert stopped is False    
 
     print("일부 게시글 수집 실패 테스트 통과")
 
@@ -253,8 +254,33 @@ def test_page_failure():
     assert failed_page_count == 2
     assert mock.call_count == 5
     assert posts[0]["content"] == "정상 본문"
+    assert posts[0]["attachment_count"] == 0
 
     print("목록 페이지 수집 지속 테스트 통과")
+
+
+# 첨부파일 개수 추출 테스트
+def test_attachment_count():
+    html = """
+    <div class="board_view">
+        <div class="add_file">
+            <ul>
+                <li>첨부파일 1</li>
+                <li>첨부파일 2</li>
+            </ul>
+        </div>
+        <div class="con">
+            <div class="detail">정상 본문</div>
+        </div>
+    </div>
+    """
+
+    content, attachment_count = parse_detail(html)
+
+    assert content == "정상 본문"
+    assert attachment_count == 2
+
+    print("첨부파일 개수 추출 테스트 통과")
 
 
 if __name__ == "__main__":
@@ -287,6 +313,9 @@ if __name__ == "__main__":
 
     print("\n========== 목록 페이지 수집 지속 테스트 ==========")
     test_page_failure()
+
+    print("\n========== 첨부파일 개수 추출 테스트 ==========")
+    test_attachment_count()
 
     print("\n" + "=" * 60)
     print("전체 테스트 통과")
