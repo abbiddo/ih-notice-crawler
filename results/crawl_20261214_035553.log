@@ -1,0 +1,190 @@
+2026-12-14 03:55:53 [INFO] [__main__] 게시글 수집 시작
+2026-12-14 03:55:54 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:55:55 [INFO] [crawler] 최대 페이지 수: 96 | 수집 예정 페이지 수: 10
+2026-12-14 03:55:55 [INFO] [crawler] [1/10] 페이지 수집 중
+2026-12-14 03:55:56 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:55:57 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4518&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:55:58 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4511&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:55:59 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4508&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:56:00 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4504&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:56:02 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4501&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:56:03 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4496&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:56:04 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4495&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:56:05 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4487&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:56:06 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4486&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:56:08 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4485&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 03:56:08 [INFO] [crawler] 1페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:56:08 [INFO] [crawler] 1페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:56:08 [INFO] [crawler] [2/10] 페이지 수집 중
+2026-12-14 03:56:09 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:10 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4484&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:11 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4483&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:12 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4480&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:14 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4475&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:15 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4469&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:16 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4468&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:18 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4457&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:19 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4446&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:20 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4436&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:21 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4425&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 03:56:21 [INFO] [crawler] 2페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:56:21 [INFO] [crawler] 2페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:56:21 [INFO] [crawler] [3/10] 페이지 수집 중
+2026-12-14 03:56:22 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:24 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4424&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:25 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4419&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:26 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4410&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:27 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4405&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:28 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4404&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:30 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4401&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:31 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4386&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:32 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4382&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:33 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4381&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:34 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4380&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 03:56:34 [INFO] [crawler] 3페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:56:34 [INFO] [crawler] 3페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:56:34 [INFO] [crawler] [4/10] 페이지 수집 중
+2026-12-14 03:56:36 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:37 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4371&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:38 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4365&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:39 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4364&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:40 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4362&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:42 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4358&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:43 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4357&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:44 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4356&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:45 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4355&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:46 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4354&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:48 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4349&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 03:56:48 [INFO] [crawler] 4페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:56:48 [INFO] [crawler] 4페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:56:48 [INFO] [crawler] [5/10] 페이지 수집 중
+2026-12-14 03:56:49 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:56:50 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4348&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:56:51 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4343&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:56:53 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4342&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:56:54 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4337&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:56:55 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4335&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:56:56 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4332&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:56:58 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4330&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:56:59 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4329&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:57:00 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4328&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:57:01 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4327&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 03:57:01 [INFO] [crawler] 5페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:57:01 [INFO] [crawler] 5페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:57:01 [INFO] [crawler] [6/10] 페이지 수집 중
+2026-12-14 03:57:03 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:04 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4326&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:05 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4325&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:06 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4323&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:08 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4316&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:09 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4315&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:10 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4313&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:11 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4311&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:12 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4305&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:14 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4300&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:15 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4296&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 03:57:15 [INFO] [crawler] 6페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:57:15 [INFO] [crawler] 6페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:57:15 [INFO] [crawler] [7/10] 페이지 수집 중
+2026-12-14 03:57:16 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:17 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4290&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:19 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4289&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:20 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4288&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:21 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4283&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:22 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4279&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:24 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4278&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:25 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4272&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:26 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4270&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:27 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4268&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:28 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4267&cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 03:57:28 [INFO] [crawler] 7페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:57:28 [INFO] [crawler] 7페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:57:28 [INFO] [crawler] [8/10] 페이지 수집 중
+2026-12-14 03:57:30 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:31 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4263&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:32 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4262&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:33 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4260&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:34 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4259&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:36 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4250&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:37 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4245&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:38 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4239&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:39 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4238&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:40 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4234&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:42 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4226&cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 03:57:42 [INFO] [crawler] 8페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:57:42 [INFO] [crawler] 8페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:57:42 [INFO] [crawler] [9/10] 페이지 수집 중
+2026-12-14 03:57:43 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:44 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4223&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:45 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4218&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:46 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4217&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:48 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4213&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:49 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4212&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:50 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4211&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:51 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4210&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:52 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4204&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:53 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4202&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:55 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4199&cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 03:57:55 [INFO] [crawler] 9페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:57:55 [INFO] [crawler] 9페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:57:55 [INFO] [crawler] [10/10] 페이지 수집 중
+2026-12-14 03:57:56 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:57:57 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4193&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:57:58 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4190&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:57:59 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4189&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:58:01 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4160&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:58:02 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4158&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:58:03 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4157&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:58:04 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4155&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:58:06 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4154&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:58:07 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4153&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:58:08 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4148&cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 03:58:08 [INFO] [crawler] 10페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 03:58:08 [INFO] [crawler] 10페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 03:58:08 [INFO] [inspect_data] 데이터 품질 검사 시작 | 전체: 100건
+2026-12-14 03:58:08 [DEBUG] [inspect_data] 결측값: {'post_id': 0, 'title': 0, 'published_date': 0, 'author': 0, 'category': 0, 'url': 0, 'content': 0, 'attachment_count': 0}
+2026-12-14 03:58:08 [DEBUG] [inspect_data] 중복 게시글: 0건
+2026-12-14 03:58:08 [DEBUG] [inspect_data] 고유값 분포 | author: {'주거복지처': 100}
+2026-12-14 03:58:08 [DEBUG] [inspect_data] 고유값 분포 | category: {'일반임대': 100}
+2026-12-14 03:58:08 [DEBUG] [inspect_data] 고유값 분포 | attachment_count: {1: 29, 3: 18, 2: 40, 5: 2, 7: 3, 0: 2, 4: 3, 6: 2, 10: 1}
+2026-12-14 03:58:08 [DEBUG] [inspect_data] 연속 공백: {'title': 1, 'author': 0, 'category': 0, 'content': 0}
+2026-12-14 03:58:08 [DEBUG] [inspect_data] 문자 구성 확인 | 총 36종
+2026-12-14 03:58:08 [DEBUG] [inspect_data] ' ' SPACE 6570회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '.' FULL STOP 766회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '\n' 이름 없음 593회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] ')' RIGHT PARENTHESIS 531회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '(' LEFT PARENTHESIS 523회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '-' HYPHEN-MINUS 317회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] ',' COMMA 308회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '○' WHITE CIRCLE 300회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] ':' COLON 295회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '~' TILDE 140회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '/' SOLIDUS 85회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '`' GRAVE ACCENT 76회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '※' REFERENCE MARK 73회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '\xa0' NO-BREAK SPACE 41회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '>' GREATER-THAN SIGN 40회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '‘' LEFT SINGLE QUOTATION MARK 38회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '’' RIGHT SINGLE QUOTATION MARK 38회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '[' LEFT SQUARE BRACKET 35회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] ']' RIGHT SQUARE BRACKET 35회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '·' MIDDLE DOT 24회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '☎' BLACK TELEPHONE 10회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '☏' WHITE TELEPHONE 9회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '․' ONE DOT LEADER 9회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '_' LOW LINE 5회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '*' ASTERISK 5회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '&' AMPERSAND 4회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '<' LESS-THAN SIGN 3회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '『' LEFT WHITE CORNER BRACKET 3회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '』' RIGHT WHITE CORNER BRACKET 3회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '↔' LEFT RIGHT ARROW 2회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '「' LEFT CORNER BRACKET 2회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '」' RIGHT CORNER BRACKET 2회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '∼' TILDE OPERATOR 1회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '“' LEFT DOUBLE QUOTATION MARK 1회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '”' RIGHT DOUBLE QUOTATION MARK 1회
+2026-12-14 03:58:08 [DEBUG] [inspect_data] '■' BLACK SQUARE 1회
+2026-12-14 03:58:08 [INFO] [database] 데이터베이스 초기화 완료 | notices.db
+2026-12-14 03:58:08 [INFO] [database] DB 저장 결과 | 신규: 0건 | 변경: 0건 | 변경 없음: 100건 | 갱신 보류: 0건 | 데이터 오류: 0건
+2026-12-14 03:58:08 [INFO] [logger] 최종 수집 결과 | 성공: 100건 | 실패: 0건 | 목록 페이지 실패: 0개

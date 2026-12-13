@@ -1,0 +1,145 @@
+2026-12-14 04:01:45 [INFO] [__main__] 게시글 수집 시작
+2026-12-14 04:01:46 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:01:46 [INFO] [crawler] 최대 페이지 수: 96 | 수집 예정 페이지 수: 10
+2026-12-14 04:01:46 [INFO] [crawler] [1/10] 페이지 수집 중
+2026-12-14 04:01:48 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:01:55 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4518&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:01:56 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4511&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:01:57 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4508&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:01:58 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4504&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:02:00 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4501&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:02:01 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4496&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:02:02 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4495&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:02:03 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4487&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:02:05 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4486&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:02:06 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4485&cate1=general&bcd=notice&pgdiv=general&pgno=1
+2026-12-14 04:02:06 [INFO] [crawler] 1페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 04:02:06 [INFO] [crawler] 1페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 04:02:06 [INFO] [crawler] [2/10] 페이지 수집 중
+2026-12-14 04:02:09 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:11 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4484&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:12 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4483&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:12 [ERROR] [crawler] 수집 실패: 4483 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4483&cate1=general&bcd=notice&pgdiv=general&pgno=2 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:02:13 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4480&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:13 [ERROR] [crawler] 수집 실패: 4480 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4480&cate1=general&bcd=notice&pgdiv=general&pgno=2 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:02:14 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4475&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:14 [ERROR] [crawler] 수집 실패: 4475 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4475&cate1=general&bcd=notice&pgdiv=general&pgno=2 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:02:15 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4469&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:15 [ERROR] [crawler] 수집 실패: 4469 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4469&cate1=general&bcd=notice&pgdiv=general&pgno=2 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:02:16 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4468&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:16 [ERROR] [crawler] 수집 실패: 4468 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4468&cate1=general&bcd=notice&pgdiv=general&pgno=2 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:02:17 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4457&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:18 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4446&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:20 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4436&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:21 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4425&cate1=general&bcd=notice&pgdiv=general&pgno=2
+2026-12-14 04:02:21 [INFO] [crawler] 2페이지 수집 결과 | 전체: 10건 | 성공: 5건 | 실패: 5건 | 미시도: 0건
+2026-12-14 04:02:21 [INFO] [crawler] 2페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 5건
+2026-12-14 04:02:21 [INFO] [crawler] [3/10] 페이지 수집 중
+2026-12-14 04:02:22 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:23 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4424&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:25 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4419&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:26 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4410&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:29 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4405&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:32 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4404&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:33 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4401&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:34 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4386&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:35 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4382&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:37 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4381&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:38 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4380&cate1=general&bcd=notice&pgdiv=general&pgno=3
+2026-12-14 04:02:38 [INFO] [crawler] 3페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 04:02:38 [INFO] [crawler] 3페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 04:02:38 [INFO] [crawler] [4/10] 페이지 수집 중
+2026-12-14 04:02:40 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:41 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4371&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:42 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4365&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:43 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4364&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:44 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4362&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:46 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4358&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:47 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4357&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:48 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4356&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:50 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4355&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:51 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4354&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:52 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4349&cate1=general&bcd=notice&pgdiv=general&pgno=4
+2026-12-14 04:02:52 [INFO] [crawler] 4페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 04:02:52 [INFO] [crawler] 4페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 04:02:52 [INFO] [crawler] [5/10] 페이지 수집 중
+2026-12-14 04:02:54 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:02:55 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4348&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:02:56 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4343&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:02:57 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4342&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:02:59 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4337&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:03:00 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4335&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:03:01 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4332&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:03:02 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4330&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:03:04 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4329&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:03:05 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4328&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:03:06 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4327&cate1=general&bcd=notice&pgdiv=general&pgno=5
+2026-12-14 04:03:06 [INFO] [crawler] 5페이지 수집 결과 | 전체: 10건 | 성공: 10건 | 실패: 0건 | 미시도: 0건
+2026-12-14 04:03:06 [INFO] [crawler] 5페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 0건
+2026-12-14 04:03:06 [INFO] [crawler] [6/10] 페이지 수집 중
+2026-12-14 04:03:07 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:09 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4326&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:10 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4325&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:11 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4323&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:12 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4316&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:14 [DEBUG] [crawler] HTTP 200 | https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4315&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:15 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4313&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:15 [ERROR] [crawler] 수집 실패: 4313 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4313&cate1=general&bcd=notice&pgdiv=general&pgno=6 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:16 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4311&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:16 [ERROR] [crawler] 수집 실패: 4311 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4311&cate1=general&bcd=notice&pgdiv=general&pgno=6 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:17 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4305&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:17 [ERROR] [crawler] 수집 실패: 4305 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4305&cate1=general&bcd=notice&pgdiv=general&pgno=6 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:18 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4300&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:18 [ERROR] [crawler] 수집 실패: 4300 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4300&cate1=general&bcd=notice&pgdiv=general&pgno=6 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:19 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgDetail.do?msg_seq=4296&cate1=general&bcd=notice&pgdiv=general&pgno=6
+2026-12-14 04:03:19 [ERROR] [crawler] 수집 실패: 4296 - HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgDetail.do?msg_seq=4296&cate1=general&bcd=notice&pgdiv=general&pgno=6 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:19 [INFO] [crawler] 6페이지 수집 결과 | 전체: 10건 | 성공: 5건 | 실패: 5건 | 미시도: 0건
+2026-12-14 04:03:19 [INFO] [crawler] 6페이지 실패 내역 | 목록 파싱: 0건 | 상세 수집: 5건
+2026-12-14 04:03:19 [INFO] [crawler] [7/10] 페이지 수집 중
+2026-12-14 04:03:20 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=7
+2026-12-14 04:03:20 [ERROR] [crawler] 페이지 7 수집 실패: HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=7 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:20 [INFO] [crawler] [8/10] 페이지 수집 중
+2026-12-14 04:03:21 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=8
+2026-12-14 04:03:21 [ERROR] [crawler] 페이지 8 수집 실패: HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=8 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:21 [INFO] [crawler] [9/10] 페이지 수집 중
+2026-12-14 04:03:22 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=9
+2026-12-14 04:03:22 [ERROR] [crawler] 페이지 9 수집 실패: HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=9 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:22 [INFO] [crawler] [10/10] 페이지 수집 중
+2026-12-14 04:03:23 [DEBUG] [crawler] 요청 실패 URL: https://www.ih.co.kr/main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=10
+2026-12-14 04:03:23 [ERROR] [crawler] 페이지 10 수집 실패: HTTPSConnectionPool(host='www.ih.co.kr', port=443): Max retries exceeded with url: /main/bbs/bbsMsgList.do?cate1=general&bcd=notice&pgdiv=general&pgno=10 (Caused by NameResolutionError("HTTPSConnection(host='www.ih.co.kr', port=443): Failed to resolve 'www.ih.co.kr' ([Errno 11001] getaddrinfo failed)"))
+2026-12-14 04:03:23 [INFO] [inspect_data] 데이터 품질 검사 시작 | 전체: 50건
+2026-12-14 04:03:23 [DEBUG] [inspect_data] 결측값: {'post_id': 0, 'title': 0, 'published_date': 0, 'author': 0, 'category': 0, 'url': 0, 'content': 0, 'attachment_count': 0}
+2026-12-14 04:03:23 [DEBUG] [inspect_data] 중복 게시글: 0건
+2026-12-14 04:03:23 [DEBUG] [inspect_data] 고유값 분포 | author: {'주거복지처': 50}
+2026-12-14 04:03:23 [DEBUG] [inspect_data] 고유값 분포 | category: {'일반임대': 50}
+2026-12-14 04:03:23 [DEBUG] [inspect_data] 고유값 분포 | attachment_count: {1: 21, 3: 7, 2: 18, 5: 2, 0: 1, 7: 1}
+2026-12-14 04:03:23 [DEBUG] [inspect_data] 연속 공백: {'title': 0, 'author': 0, 'category': 0, 'content': 0}
+2026-12-14 04:03:23 [DEBUG] [inspect_data] 문자 구성 확인 | 총 25종
+2026-12-14 04:03:23 [DEBUG] [inspect_data] ' ' SPACE 3441회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '.' FULL STOP 399회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '\n' 이름 없음 306회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] ')' RIGHT PARENTHESIS 287회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '(' LEFT PARENTHESIS 284회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '○' WHITE CIRCLE 167회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] ',' COMMA 166회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '-' HYPHEN-MINUS 162회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] ':' COLON 136회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '~' TILDE 68회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '/' SOLIDUS 39회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '`' GRAVE ACCENT 36회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '※' REFERENCE MARK 29회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '>' GREATER-THAN SIGN 20회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '‘' LEFT SINGLE QUOTATION MARK 19회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '’' RIGHT SINGLE QUOTATION MARK 19회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '[' LEFT SQUARE BRACKET 17회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] ']' RIGHT SQUARE BRACKET 17회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '\xa0' NO-BREAK SPACE 13회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '·' MIDDLE DOT 8회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '․' ONE DOT LEADER 6회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '☎' BLACK TELEPHONE 6회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '☏' WHITE TELEPHONE 5회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '_' LOW LINE 2회
+2026-12-14 04:03:23 [DEBUG] [inspect_data] '<' LESS-THAN SIGN 2회
+2026-12-14 04:03:23 [INFO] [database] 데이터베이스 초기화 완료 | notices.db
+2026-12-14 04:03:23 [INFO] [database] DB 저장 결과 | 신규: 0건 | 변경: 0건 | 변경 없음: 50건 | 갱신 보류: 0건 | 데이터 오류: 0건
+2026-12-14 04:03:23 [INFO] [logger] 최종 수집 결과 | 성공: 50건 | 실패: 10건 | 목록 페이지 실패: 4개
