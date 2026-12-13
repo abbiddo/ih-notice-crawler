@@ -1,9 +1,13 @@
 import re
 import time
+import logging
 from urllib.parse import urljoin, urlparse, parse_qs
 
 import requests
 from bs4 import BeautifulSoup
+
+# 모듈별 로거 생성
+logger = logging.getLogger(__name__)
 
 # 수집 대상 게시판 URL
 LIST_URL = "https://www.ih.co.kr/main/sale_lease/notice.jsp"
@@ -24,16 +28,20 @@ def fetch_html(url):
     # 서버 부하 방지를 위한 요청 간격 설정
     time.sleep(REQUEST_DELAY)
 
-    # 웹 페이지 요청    
-    print(f"요청 URL: {url}")
-    response = requests.get(url, timeout=10)
+    # 웹 페이지 요청
+    try:
+        response = requests.get(url, timeout=10)
+    except requests.RequestException:
+        logger.debug(f"요청 실패 URL: {url}")
+        raise
 
-    # 서버 응답 상태, 최종 URL 확인
-    print(f"HTTP 상태 코드: {response.status_code}")
+    # 요청 URL 및 응답 상태 기록
+    logger.debug(f"HTTP {response.status_code} | {url}")
+
 
     # 최종 응답 URL이 변경된 경우 출력
     if response.url != url:
-        print(f"응답 URL: {response.url}")
+        logger.debug(f"응답 URL: {response.url}")
 
     # HTTP 오류 발생 여부 확인
     response.raise_for_status()
@@ -62,12 +70,12 @@ def parse_list(html):
 
         # (예외) 상세 링크가 누락된 게시글 제외
         if link is None or not link["href"].strip():
-            print("상세 링크 누락")
+            logger.error("상세 링크 누락")
             continue
 
         # (예외) 제목이 누락된 게시글 제외
         if not link.get_text(strip=True):
-            print("게시글 제목 누락")
+            logger.error("게시글 제목 누락")
             continue
 
         # 상세 URL 변환 및 구성 요소 분리
@@ -79,7 +87,7 @@ def parse_list(html):
             parsed_url = urlparse(detail_url)
 
         except ValueError as error:
-            print(f"상세 URL 파싱 실패: {error}")
+            logger.error(f"상세 URL 파싱 실패: {error}")
             continue
 
         # (예외) 수집 대상이 아닌 상세 URL 제외
@@ -88,7 +96,7 @@ def parse_list(html):
             or parsed_url.netloc != "www.ih.co.kr"
             or parsed_url.path != "/main/bbs/bbsMsgDetail.do"
         ):
-            print(f"잘못된 상세 URL: {detail_url}")
+            logger.error(f"잘못된 상세 URL: {detail_url}")
             continue
 
         # 상세 URL에서 게시글 고유 ID 추출
@@ -96,7 +104,7 @@ def parse_list(html):
 
         # (예외) 고유 ID가 누락된 게시글 제외
         if not post_id:
-            print(f"게시글 ID 누락: {detail_url}")
+            logger.error(f"게시글 ID 누락: {detail_url}")
             continue
 
         # 작성일, 작성자, 구분값 추출
@@ -163,7 +171,7 @@ def parse_detail(html):
 
     # 본문 텍스트가 비어 있는 경우 누락값 처리
     if not text:
-        print("게시글 본문 텍스트 누락")
+        logger.warning("게시글 본문 텍스트 누락")
         return None, attachment_count
 
     return text, attachment_count
@@ -189,18 +197,18 @@ def fetch_details(posts):
 
         except requests.HTTPError as error:
             failed_count += 1
-            print(f"HTTP 오류: {post['post_id']} - {error}")
+            logger.error(f"HTTP 오류: {post['post_id']} - {error}")
 
             # 접근 제한 또는 과도한 요청 발생 시 수집 중단
             if error.response is not None:
                 if error.response.status_code in STOP_STATUS_CODES:
-                    print("서버 접근 제한으로 수집을 중단합니다.")
+                    logger.error("서버 접근 제한으로 수집을 중단합니다.")
                     stopped = True
                     break
 
         except (requests.RequestException, ValueError) as error:
             failed_count += 1
-            print(f"수집 실패: {post['post_id']} - {error}")
+            logger.error(f"수집 실패: {post['post_id']} - {error}")
             continue
 
     return completed_posts, failed_count, stopped
@@ -249,16 +257,20 @@ def crawl_page(page):
     total_count = len(posts) + list_failed_count
     unattempted_count = len(posts) - len(completed_posts) - detail_failed_count
 
-    # 페이지별 수집 결과 출력
-    print("-" * 60)
-    print(f"[{page}페이지 수집 결과]")
-    print(f"전체 게시글: {total_count}건")
-    print(f"게시글 수집 성공: {len(completed_posts)}건")
-    print(f"게시글 수집 실패: {failed_count}건")
-    print(f"  - 목록 파싱 실패: {list_failed_count}건")
-    print(f"  - 상세 수집 실패: {detail_failed_count}건")
-    print(f"게시글 수집 미시도: {unattempted_count}건")
-    print("-" * 60)
+    # 페이지별 수집 결과 기록
+    logger.info(
+        f"{page}페이지 수집 결과 | "
+        f"전체: {total_count}건 | "
+        f"성공: {len(completed_posts)}건 | "
+        f"실패: {failed_count}건 | "
+        f"미시도: {unattempted_count}건"
+    )
+
+    logger.info(
+        f"{page}페이지 실패 내역 | "
+        f"목록 파싱: {list_failed_count}건 | "
+        f"상세 수집: {detail_failed_count}건"
+    )
 
     return completed_posts, failed_count, stopped
 
@@ -280,21 +292,23 @@ def crawl_pages(n_pages):
 
         if max_pages is not None:
             n_pages = min(n_pages, max_pages)
-            print(f"최대 페이지 수: {max_pages}")
-            print(f"수집 예정 페이지 수: {n_pages}")
+            logger.info(
+                f"최대 페이지 수: {max_pages} | "
+                f"수집 예정 페이지 수: {n_pages}"
+            )
         else:
-            print("최대 페이지 수 확인 불가: 설정된 범위로 수집합니다.")
+            logger.warning("최대 페이지 수 확인 불가: 설정된 범위로 수집합니다.")
 
     except requests.RequestException as error:
         if error.response is not None:
             if error.response.status_code in STOP_STATUS_CODES:
-                print("서버 접근 제한으로 수집을 중단합니다.")
+                logger.error("서버 접근 제한으로 수집을 중단합니다.")
                 return [], 0, 1
 
-        print(f"최대 페이지 수 확인 실패: {error}")
+        logger.warning(f"최대 페이지 수 확인 실패: {error}")
 
     for page in range(1, n_pages + 1):
-        print(f"\n[{page}/{n_pages}] 페이지 수집 중")
+        logger.info(f"[{page}/{n_pages}] 페이지 수집 중")
 
         try:
             # 한 페이지 전체 수집
@@ -310,16 +324,16 @@ def crawl_pages(n_pages):
 
         except requests.HTTPError as error:
             failed_page_count += 1
-            print(f"페이지 {page} HTTP 오류: {error}")
+            logger.error(f"페이지 {page} HTTP 오류: {error}")
 
             if error.response is not None:
                 if error.response.status_code in STOP_STATUS_CODES:
-                    print("서버 접근 제한으로 전체 수집을 중단합니다.")
+                    logger.error("서버 접근 제한으로 전체 수집을 중단합니다.")
                     break
 
         except (requests.RequestException, ValueError) as error:
             failed_page_count += 1
-            print(f"페이지 {page} 수집 실패: {error}")
+            logger.error(f"페이지 {page} 수집 실패: {error}")
             continue
 
     return all_posts, total_failed_count, failed_page_count

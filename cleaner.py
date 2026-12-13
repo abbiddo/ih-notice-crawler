@@ -1,5 +1,9 @@
+import logging
 from datetime import datetime
 from urllib.parse import urlparse, parse_qsl, urlencode
+
+# 모듈별 로거 생성
+logger = logging.getLogger(__name__)
 
 
 # 작성일 형식 표준화
@@ -15,7 +19,7 @@ def clean_date(value):
         ).strftime("%Y-%m-%d")
 
     except ValueError:
-        print(f"잘못된 날짜 형식: {value}")
+        logger.warning(f"잘못된 날짜 형식: {value}")
         return None
 
 

@@ -19,3 +19,6 @@ sample_detail.html
 # 개발용 데이터 확인 파일
 preview.py
 data/preview*.csv
+
+# 실행 로그
+logs/
