@@ -32,8 +32,8 @@ def init_db():
                 content TEXT,
                 attachment_count INTEGER NOT NULL,
                 content_hash TEXT NOT NULL,
-                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                created_at TEXT NOT NULL DEFAULT (datetime('now', '+9 hours')),
+                updated_at TEXT NOT NULL DEFAULT (datetime('now', '+9 hours'))
             )
         """)
 
@@ -173,7 +173,7 @@ def save_post(conn, post):
             content = :content,
             attachment_count = :attachment_count,
             content_hash = :content_hash,
-            updated_at = CURRENT_TIMESTAMP
+            updated_at = datetime('now', '+9 hours')
         WHERE post_id = :post_id
     """, params)
 
