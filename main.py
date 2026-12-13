@@ -4,6 +4,7 @@ from crawler import crawl_pages
 from cleaner import clean_posts
 from inspect_data import inspect_posts
 from logger import setup_logging, log_summary
+from database import save_posts
 
 # 모듈별 로거 생성
 logger = logging.getLogger(__name__)
@@ -25,6 +26,9 @@ def main():
 
     # 수집 데이터 정제
     cleaned_posts = clean_posts(posts)
+
+    # 데이터베이스 저장
+    save_posts(cleaned_posts)
 
     # 최종 수집 결과 기록
     log_summary(posts, failed_count, failed_pages_count)

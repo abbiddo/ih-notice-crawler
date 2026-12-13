@@ -22,3 +22,6 @@ data/preview*.csv
 
 # 실행 로그
 logs/
+
+# 로컬 DB
+data/*.db

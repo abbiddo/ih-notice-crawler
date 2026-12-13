@@ -9,6 +9,10 @@ logger = logging.getLogger(__name__)
 
 # 수집 데이터 품질 검사
 def inspect_posts(posts):
+    if not posts:
+        logger.warning("수집된 데이터가 없어 품질 검사를 생략합니다.")
+        return
+
     fields = [
         "post_id", "title", "published_date",
         "author", "category", "url",
