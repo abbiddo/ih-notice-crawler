@@ -148,7 +148,8 @@ def parse_detail(html):
 
     # 줄바꿈 태그 처리
     for br in content.find_all("br"):
-        br.replace_with("\n")
+        br.insert_before("\n")
+        br.unwrap()
 
     # 문단 및 항목 구분
     for tag in content.find_all(["p", "div", "li"]):

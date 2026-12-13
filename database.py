@@ -116,7 +116,7 @@ def save_post(conn, post):
     # SQL 실행에 사용할 데이터 구성
     params = {
         **post,
-        "post_id": int(post["post_id"]),
+        "post_id": post["post_id"],
         "content_hash": content_hash
     }
 
